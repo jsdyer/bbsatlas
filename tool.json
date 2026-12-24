@@ -1,16 +1,25 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "bbsatlas",
+  "title": "BBS Atlas",
+  "description": "Compare FidoNet bulletin board listings by year, city and area code. Trace the shift from phone numbers to Internet mail exchange.",
+  "category": "media",
+  "tags": [
+    "BBS",
+    "FidoNet",
+    "dial-up",
+    "nodelist",
+    "area codes",
+    "computer history",
+    "bulletin boards",
+    "BinkP"
+  ],
+  "icon": "radio-tower",
+  "url": "/bbsatlas/",
+  "source": "https://github.com/jsdyer/bbsatlas",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "reference",
+    "detail": "Annual FidoNet directories archived by NodelistDB. Counts cover ordinary listings, with separate views of telephone prefixes and Internet flags."
   }
 }

@@ -1,0 +1,45 @@
+{
+  "presets": [
+    [
+      "Coast to coast",
+      "area604",
+      "area902",
+      1995,
+      1999,
+      "In the 1995 file, 604 topped every +1 prefix with 524 ordinary listings. The code covered BC before 250 split off in 1996. The 902 code served Nova Scotia and Prince Edward Island."
+    ],
+    [
+      "BC split",
+      "area604",
+      "area250",
+      1995,
+      1997,
+      "In October 1996, BC split 250 from 604. A number moving into 250 can look like a disappearance from 604. A changing directory also reflects closures, new listings and changed phone details."
+    ],
+    [
+      "Two cities",
+      "cityvancouverbc",
+      "cityhalifaxns",
+      1995,
+      1999,
+      "Compare literal city labels in the directory. Burnaby and Dartmouth have their own rows. Try a different city in either selector."
+    ],
+    [
+      "Global peak",
+      "world",
+      "zone1",
+      1986,
+      1995,
+      "The sampled files grew from hundreds of ordinary listings to tens of thousands. Zone 1 first appears here in the 1987 file. Its earlier value is unknown."
+    ],
+    [
+      "From phone to IP",
+      "numeric",
+      "binkp",
+      1999,
+      2026,
+      "The IBN flag advertises BinkP over the Internet. A listing can have both a phone number and the flag. Watch when one count first overtakes the other."
+    ]
+  ],
+  "pageSize": 10
+}

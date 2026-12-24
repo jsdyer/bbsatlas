@@ -72,7 +72,7 @@ def is_coolcode(tool):
             and tool["source"].rstrip("/") == f"https://github.com/jsdyer/{slug}")
 
 
-def render_page(page, tool, asset_prefix):
+def render_page(page, tool, asset_prefix, dates=None):
     page = page.replace("{{ASSET_PREFIX}}", asset_prefix)
     for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
         placeholder = "{{" + token + "}}"
@@ -93,6 +93,18 @@ def render_page(page, tool, asset_prefix):
         page = page.replace(placeholder, markup if on_coolcode else "")
     if re.search(r"\{\{[A-Z_]+\}\}", page):
         raise ValueError("Unresolved template placeholder in web/index.html")
+    if dates and on_coolcode:
+        url = "https://coolcode.ca" + tool["url"]
+        dataset = {
+            "@type": "Dataset", "@id": url + "#counts",
+            "name": "Annual FidoNet directory summaries",
+            "description": tool["data_info"]["detail"], "url": url,
+            "temporalCoverage": dates[0] + "/" + dates[-1],
+            "isBasedOn": "https://nodelist.fidonet.cc/nodelists",
+            "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json",
+                              "contentUrl": url + "data/nodes.json"}]
+        }
+        return add_search_metadata(page, tool, category="EducationalApplication", datasets=[dataset])
     return add_search_metadata(page, tool)
 
 
@@ -115,7 +127,8 @@ def build(root=ROOT):
         if common and marker not in page:
             raise ValueError("Add the common-use-links marker to the main page")
         page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
-        index.write_text(render_page(page, tool, "./"), encoding="utf-8")
+        dates = json.loads((stage / "data/nodes.json").read_text(encoding="utf-8"))["dates"]
+        index.write_text(render_page(page, tool, "./", dates), encoding="utf-8")
         for entry in common:
             directory = stage / entry["slug"]
             if directory.exists():

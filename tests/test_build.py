@@ -84,11 +84,13 @@ class BuildTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     build(self.root)
         manifest.write_text('[{"slug":"data","title":"Data","description":"Some data"}]')
-        (self.root / "web/data").mkdir()
+        (self.root / "web/data").mkdir(exist_ok=True)
         with self.assertRaisesRegex(ValueError, "collides"):
             build(self.root)
 
     def test_navigation_on_nested_pages_is_independent_of_counting(self):
+        self.edit(id="coolcode-tool-template", url="/coolcode-tool-template/",
+                  source="https://github.com/jsdyer/coolcode-tool-template")
         folder = self.root / "web" / "records"
         folder.mkdir()
         for name, markup in {

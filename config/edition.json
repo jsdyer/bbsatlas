@@ -1,0 +1,537 @@
+{
+  "records": [
+    {
+      "path": "1986/nodelist.276",
+      "sha256": "5176d04acc9ab6fdc28751c5e20ce80712c7a4b6d45b63101962fe0b6a51dc33"
+    },
+    {
+      "path": "1987/nodelist.289",
+      "sha256": "e82a055a965922a209f2105b8eb26696b2194eb2cf9353208888b655404ef198"
+    },
+    {
+      "path": "1988/nodelist.253",
+      "sha256": "f2075845e31cf8620b54b0b954ba69572b1d5d5e91067a8c214ac87bdf72037b"
+    },
+    {
+      "path": "1989/nodelist.216",
+      "sha256": "3ce4ec4864a177a54cb8f56b0263d56e8fcb2e5f883cbc6874f426b9146169b4"
+    },
+    {
+      "path": "1990/nodelist.362",
+      "sha256": "251f358d187f33603ad6ed9ccca4482f957025ad3a20741d65852be65114a6ac"
+    },
+    {
+      "path": "1991/NODELIST.361",
+      "sha256": "a398374dc588073ec557d83b6f4390fed97f7cf9721ae10021a9ff77be790b24"
+    },
+    {
+      "path": "1992/nodelist.360",
+      "sha256": "55abb87945e7d5d2ca8a68bd52021d5d48be2daa38362c5bb1a061cbfa3a9eea"
+    },
+    {
+      "path": "1993/nodelist.365",
+      "sha256": "de3e4bcfacf429f58f8f3f429a7a092ba78d66f44712a7fcb9a96149013cfe91"
+    },
+    {
+      "path": "1994/nodelist.364",
+      "sha256": "9fed548911907dc638647686a09fa8d0ab96cda20113c2f7016adb4c505ed409"
+    },
+    {
+      "path": "1995/nodelist.363",
+      "sha256": "c33b9085f630bad930660d8b1f0faee64004125fcb8e18ed4a527e308cad4709"
+    },
+    {
+      "path": "1996/nodelist.362",
+      "sha256": "9998e3ae7ba1d377c3f66c464f22ef17d9b638076143624331332332c655e4e4"
+    },
+    {
+      "path": "1997/nodelist.360",
+      "sha256": "2ad08f344163cbf3e66723cbce13d63adc61255941c622da089e3cad04a9af4f"
+    },
+    {
+      "path": "1998/nodelist.359",
+      "sha256": "138186cf3af43c0b4f2ab86c1e9f1bd9b5bcf3b7933bacf787e83909f0b538e9"
+    },
+    {
+      "path": "1999/nodelist.365",
+      "sha256": "4ccb8cccf90bf79969c6104bf1a362cf57b87c390895d52e62cfa11af85cbb96"
+    },
+    {
+      "path": "2000/nodelist.364",
+      "sha256": "84720e3d3cc059c43b4f10117a1d712d3bfb6ddb60b7841febd47fa9fe1dab26"
+    },
+    {
+      "path": "2001/nodelist.355",
+      "sha256": "78738b8ded8ac846a81d8a03ad5f5e9307be10167e9144807b6fe4800af54340"
+    },
+    {
+      "path": "2002/nodelist.361",
+      "sha256": "ab6f4244c9a6dbac50b272f2ec5c8151f47d90cb5f883557c38e2e4cee330fac"
+    },
+    {
+      "path": "2003/nodelist.360",
+      "sha256": "762727494e6211ac56d9db23c2cbf0850e99fd2ae4f8a0eb63992d6941109ddc"
+    },
+    {
+      "path": "2004/nodelist.366",
+      "sha256": "e88c504b8603e6c39337f02f9c408ca2753bc02d2d3832439dfc90c929f44a88"
+    },
+    {
+      "path": "2005/nodelist.364",
+      "sha256": "756d359ac75bbe2efc90a5051a4f50fc7c4fb0083d4224a11022c50858e298af"
+    },
+    {
+      "path": "2006/nodelist.363",
+      "sha256": "7923ef24baf4d5d98de24ac55fbc23663d619d1e721e6f7fb6ac80e0c0c9bc5e"
+    },
+    {
+      "path": "2007/nodelist.362",
+      "sha256": "ccc7784495c0f6e61755a6fb4aa77dcd26c6f1b5895c1dba1e8ae4ee6b15718d"
+    },
+    {
+      "path": "2008/nodelist.361",
+      "sha256": "d2e6c8d7f382d8b2b4f4bbfe9496d3e3b3424d1776e30ee05d92774d0f1a39d7"
+    },
+    {
+      "path": "2009/nodelist.365",
+      "sha256": "9ad16dd7698b224f0ce43a31216827ab5ea9ab284b89de5ca57432b15feb6f15"
+    },
+    {
+      "path": "2010/nodelist.365",
+      "sha256": "28eea2d5225a740372580c213c435f34f4231aac7ea2f22b48ab9d09118f82f3"
+    },
+    {
+      "path": "2011/nodelist.365",
+      "sha256": "5b80c02826360e12f548cdda6597d532d77e7180f9e014a6b76bdaaf9f82be29"
+    },
+    {
+      "path": "2012/nodelist.366",
+      "sha256": "e3f7ec61968a1506d49a88c9a037bcdc149b8d04d90726ceb12d424d6ec7ad16"
+    },
+    {
+      "path": "2013/nodelist.365",
+      "sha256": "1eaba7a261749fb2c2c60146f4887dd8bf32fb253bd52561573eac9bcf62ef27"
+    },
+    {
+      "path": "2014/nodelist.365",
+      "sha256": "681a8b8a1225497a7de98fec54068721771c463c7926ca6b86a846e43f1e4bf7"
+    },
+    {
+      "path": "2015/nodelist.365",
+      "sha256": "f8a8b4c725183b4f11a85ea6fdd7b98cfa56908546c3dfca8e085ac0e0b6500d"
+    },
+    {
+      "path": "2016/nodelist.366",
+      "sha256": "d0ec8071e417a0835dac01b35c7467f3747eccd7115f1a48c14f680a2891f664"
+    },
+    {
+      "path": "2017/nodelist.365",
+      "sha256": "debd77f518a4d386219558f9db4e618e535d8820c168b62618fe50c4e80c10dc"
+    },
+    {
+      "path": "2018/nodelist.365",
+      "sha256": "68a6c20c43c14be53eb205c57a1d834662c1518f9988f9de0006786e7c00d9f5"
+    },
+    {
+      "path": "2019/nodelist.365",
+      "sha256": "b6b47d6639caa6e8f2fd8e2f23bd4b8c4d2852c21270fc91c99ea6e8f4c73c15"
+    },
+    {
+      "path": "2020/nodelist.366",
+      "sha256": "25b33a37ca2d2ee684f7233ce88364a63ac260c888346185ec7ce4483b893a38"
+    },
+    {
+      "path": "2021/nodelist.365",
+      "sha256": "2c993e06c7bf21ce8946bfef1d4c83001047392a004b26e5ebd1d99698955c40"
+    },
+    {
+      "path": "2022/nodelist.365",
+      "sha256": "faa5d5e2e47a98696177afdf52c943c43753e498b38ab337a29377e6d3006f5d"
+    },
+    {
+      "path": "2023/nodelist.365",
+      "sha256": "c7380cd2a706da99794766c4874b91f0c798c9662dbaf8f76589224469cd96fb"
+    },
+    {
+      "path": "2024/nodelist.366",
+      "sha256": "7c76885dbaa2d9048ab62e7cf17464dd7655e2f1c01ae95479d40a99ffe6df0f"
+    },
+    {
+      "path": "2025/nodelist.365",
+      "sha256": "a15aad25b4a2d85b5c1b1522d8498a22b5df4a157ad70a1007f4a672e9635e78"
+    },
+    {
+      "path": "2026/nodelist.358",
+      "sha256": "67ac0861a99aa04eab99b94f0b4b1bd5e6e15e2748fad1d530b3e1d02c84307a"
+    }
+  ],
+  "locations": {
+    "BC": [
+      "Vancouver",
+      "Victoria",
+      "Kelowna",
+      "Burnaby",
+      "Surrey",
+      "Langley",
+      "Prince George",
+      "Nanaimo",
+      "Abbotsford",
+      "Richmond",
+      "Kamloops",
+      "Coquitlam",
+      "New Westminster",
+      "North Vancouver",
+      "Delta",
+      "Chilliwack",
+      "Penticton",
+      "Vernon",
+      "Maple Ridge",
+      "Port Coquitlam",
+      "White Rock",
+      "Mission",
+      "Duncan",
+      "Campbell River",
+      "Cranbrook",
+      "West Vancouver",
+      "Nelson",
+      "Victoria Harbour",
+      "Saanich"
+    ],
+    "AB": [
+      "Calgary",
+      "Edmonton",
+      "Red Deer",
+      "Lethbridge",
+      "Medicine Hat",
+      "Fort McMurray",
+      "Grande Prairie",
+      "St Albert",
+      "Sherwood Park"
+    ],
+    "SK": [
+      "Saskatoon",
+      "Regina",
+      "Moose Jaw",
+      "Prince Albert"
+    ],
+    "MB": [
+      "Winnipeg",
+      "Brandon",
+      "Thompson"
+    ],
+    "ON": [
+      "Toronto",
+      "Ottawa",
+      "Hamilton",
+      "London",
+      "Mississauga",
+      "Scarborough",
+      "North York",
+      "Windsor",
+      "Kingston",
+      "Kitchener",
+      "Waterloo",
+      "Guelph",
+      "Sudbury",
+      "Thunder Bay",
+      "Etobicoke",
+      "Markham",
+      "Brampton",
+      "Oakville",
+      "Oshawa",
+      "Peterborough",
+      "Barrie",
+      "St Catharines",
+      "Sault Ste Marie",
+      "Wawa",
+      "North Bay",
+      "Burlington",
+      "Ajax",
+      "Orillia",
+      "Belleville",
+      "Niagara Falls",
+      "Newmarket",
+      "Richmond Hill",
+      "Kanata",
+      "Nepean",
+      "Orleans",
+      "Whitby",
+      "Brantford",
+      "Cambridge",
+      "Cornwall",
+      "Sarnia",
+      "Chatham",
+      "Welland",
+      "Stratford",
+      "Pickering"
+    ],
+    "QC": [
+      "Montréal",
+      "Québec",
+      "Laval",
+      "Trois-Rivières",
+      "Sherbrooke",
+      "Hull",
+      "Gatineau",
+      "Longueuil",
+      "Chicoutimi",
+      "Rimouski",
+      "Saint-Laurent",
+      "Dollard-des-Ormeaux",
+      "Lachine",
+      "Brossard",
+      "Beauport",
+      "Granby",
+      "Lévis",
+      "Drummondville"
+    ],
+    "NB": [
+      "Fredericton",
+      "Moncton",
+      "Saint John",
+      "Dieppe",
+      "Miramichi",
+      "Bathurst"
+    ],
+    "NS": [
+      "Dartmouth",
+      "Halifax",
+      "Sydney",
+      "Bedford",
+      "Truro",
+      "Lower Sackville",
+      "Yarmouth",
+      "Antigonish",
+      "New Glasgow",
+      "Kentville",
+      "Wolfville",
+      "Bridgewater"
+    ],
+    "PE": [
+      "Charlottetown",
+      "Summerside"
+    ],
+    "NL": [
+      "St. John's",
+      "Corner Brook",
+      "Mount Pearl",
+      "Gander"
+    ],
+    "YT": [
+      "Whitehorse"
+    ],
+    "NT": [
+      "Yellowknife"
+    ],
+    "WA": [
+      "Seattle",
+      "Tacoma",
+      "Olympia",
+      "Bellevue",
+      "Bellingham",
+      "Spokane"
+    ],
+    "OR": [
+      "Portland",
+      "Salem",
+      "Eugene"
+    ],
+    "CA": [
+      "Los Angeles",
+      "San Diego",
+      "San Francisco",
+      "San Jose",
+      "San Bernardino",
+      "Oakland",
+      "Berkeley",
+      "Sacramento",
+      "Fresno",
+      "Santa Cruz",
+      "Anaheim",
+      "San Mateo",
+      "Santa Barbara",
+      "San Luis Obispo"
+    ],
+    "TX": [
+      "Houston",
+      "Dallas",
+      "Austin",
+      "San Antonio",
+      "Fort Worth",
+      "El Paso"
+    ],
+    "MA": [
+      "Boston",
+      "Cambridge",
+      "Worcester"
+    ],
+    "AZ": [
+      "Phoenix",
+      "Tucson"
+    ],
+    "NV": [
+      "Las Vegas",
+      "Reno"
+    ],
+    "IL": [
+      "Chicago",
+      "Springfield",
+      "Peoria"
+    ],
+    "CO": [
+      "Denver",
+      "Boulder",
+      "Colorado Springs"
+    ],
+    "NY": [
+      "New York",
+      "Buffalo",
+      "Albany",
+      "Brooklyn",
+      "Rochester",
+      "Syracuse"
+    ],
+    "FL": [
+      "Miami",
+      "Orlando",
+      "Tampa",
+      "Jacksonville",
+      "Tallahassee"
+    ],
+    "GA": [
+      "Atlanta",
+      "Savannah"
+    ],
+    "PA": [
+      "Pittsburgh",
+      "Philadelphia"
+    ],
+    "MD": [
+      "Baltimore"
+    ],
+    "VA": [
+      "Richmond",
+      "Norfolk"
+    ],
+    "DC": [
+      "Washington"
+    ],
+    "MI": [
+      "Detroit",
+      "Ann Arbor",
+      "Lansing",
+      "Grand Rapids"
+    ],
+    "MN": [
+      "Minneapolis",
+      "St Paul"
+    ],
+    "IN": [
+      "Indianapolis"
+    ],
+    "OH": [
+      "Cleveland",
+      "Columbus",
+      "Cincinnati",
+      "Dayton",
+      "Toledo"
+    ],
+    "TN": [
+      "Nashville",
+      "Memphis",
+      "Knoxville"
+    ],
+    "MO": [
+      "Kansas City",
+      "St Louis"
+    ],
+    "KY": [
+      "Louisville",
+      "Lexington"
+    ],
+    "WI": [
+      "Milwaukee",
+      "Madison"
+    ],
+    "LA": [
+      "New Orleans",
+      "Baton Rouge"
+    ],
+    "UT": [
+      "Salt Lake City"
+    ],
+    "NH": [
+      "Manchester"
+    ],
+    "HI": [
+      "Honolulu"
+    ],
+    "AK": [
+      "Anchorage"
+    ],
+    "OK": [
+      "Oklahoma City",
+      "Tulsa"
+    ],
+    "NC": [
+      "Raleigh",
+      "Charlotte",
+      "Durham"
+    ],
+    "AL": [
+      "Birmingham",
+      "Huntsville"
+    ],
+    "NE": [
+      "Omaha"
+    ],
+    "SC": [
+      "Columbia",
+      "Charleston"
+    ],
+    "ME": [
+      "Portland"
+    ]
+  },
+  "province_spellings": {
+    "ON": [
+      "ONT"
+    ],
+    "QC": [
+      "PQ",
+      "QUE"
+    ],
+    "PE": [
+      "PEI"
+    ],
+    "NL": [
+      "NF",
+      "NFLD"
+    ],
+    "AB": [
+      "ALTA"
+    ],
+    "MB": [
+      "MAN"
+    ],
+    "SK": [
+      "SASK"
+    ],
+    "NT": [
+      "NWT"
+    ],
+    "YT": [
+      "YK"
+    ]
+  },
+  "aliases": {
+    "New York, NY": [
+      "NYC_NY",
+      "New_York_City_NY"
+    ],
+    "Québec, QC": [
+      "Quebec_City_QC",
+      "Quebec_City_PQ"
+    ]
+  }
+}

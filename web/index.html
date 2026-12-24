@@ -1,40 +1,106 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="cobalt">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="{{DESCRIPTION}}">
+<title>Compare FidoNet BBS listings by year, city and area code · CoolCode</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="https://coolcode.ca/">← CoolCode</a><div>FidoNet <span>/</span> <span id="span">Directory archive</span></div><a href="{{SOURCE_URL}}">Source ↗</a></header>
+<main id="main">
+<div id="hero">
+<div>
+<h1>{{TITLE}}</h1>
+<p>Before the web, people dialled into bulletin board systems. FidoNet let these systems exchange mail. Compare two places in its annual directory snapshots.</p>
+{{COMMITMENTS}}
+</div>
+<svg id="modem" viewBox="0 0 280 117" aria-hidden="true">
+ <path d="M205 43Q278 9 251 16Q213 23 251 36T279 11" fill="none" stroke="#0f243f" stroke-width="6"/>
+ <path d="M4 102l53-45h210l-52 46z" fill="#df9d78"/>
+ <g stroke="#0f243f" stroke-width="3" stroke-linejoin="round">
+ <path d="M9 56l48-36h210l-47 36z" fill="#fffcdf"/>
+ <path d="M220 56l47-36v39l-47 37z" fill="#abb3ad"/>
+ <rect x="9" y="56" width="211" height="40" rx="4" fill="#e2dbbf"/>
+ <path d="M42 56l50-36M46 56l50-36M226 58l34-27m-34 34l34-27m-34 34l34-27m-34 34l34-27"/>
+ <rect x="17" y="64" width="146" height="24" rx="3" fill="#142a42"/>
+ <rect x="175" y="66" width="35" height="20" rx="4" fill="#fa6444"/>
+ </g>
+ <g fill="#6ee9db"><circle cx="29" cy="74" r="4"/><circle cx="47" cy="74" r="4"/><circle cx="65" cy="74" r="4"/><circle cx="83" cy="74" r="4"/></g>
+ <g fill="#ffae62"><circle cx="101" cy="74" r="4"/><circle cx="119" cy="74" r="4"/><circle cx="137" cy="74" r="4"/></g>
+ <path d="M190 70v12m6-12v12M103 29h112m-119 5h112m-119 5h112" stroke="#0f243f" stroke-width="2"/>
+</svg>
+</div>
+<p id="error" role="alert"></p><noscript>Please enable JavaScript to compare the directories.</noscript>
+<nav aria-label="Worked examples" id="presets"></nav>
+<section id="console" aria-label="Your comparison">
+ <div class="dates row"><h2>Compare listings</h2><div class="pair"><label>From<select id="from"></select></label><label>To<select id="to"></select></label></div></div>
+ <div class="reader" id="reader" aria-live="polite">
+  <article class="readout a"><label><i>A</i><select id="a" aria-label="First series"></select></label><strong id="aNumbers"></strong><div id="aMove"></div></article>
+  <article class="readout b"><label><i>B</i><select id="b" aria-label="Second series"></select></label><strong id="bNumbers"></strong><div id="bMove"></div></article>
+ </div>
+ <div class="row mini"><span id="unit">Ordinary listings per directory</span><label class="switch"><input type="checkbox" id="scale"> Each peak = 100%</label></div>
+ <div id="plot" aria-label="Timeline of ordinary listings">
+  <svg id="chart" role="img" aria-labelledby="chartName" preserveAspectRatio="none"></svg>
+ </div>
+ <div class="cursor">
+  <button id="earlier" aria-label="Previous directory">−</button>
+  <input id="at" type="range" min="0" value="0" aria-label="Inspect a directory">
+  <button id="later" aria-label="Next directory">+</button>
+ </div>
+ <div class="row strip">
+  <a id="stamp"></a><span class="a" id="aVal"></span><span class="b" id="bVal"></span>
+ </div>
+ <div class="row actions"><div class="pair"><button id="asStart">Set start</button><button id="asEnd">Set end</button></div>
+ <div class="pair"><a id="share">Link to comparison</a><button id="csv">Save CSV ↓</button></div></div>
+</section>
+<div class="annotation">
+ <div><h2 id="contextHeading">About these listings</h2><p id="context"></p><p id="peak"></p></div>
+ <div><p id="limits">A listing is an ordinary row in a directory. One BBS could have several, and some listings were mail systems. A zero means no matching rows.</p><div class="pair"><a id="firstSource"></a><a id="lastSource"></a></div></div>
+</div>
+<div class="columns">
+<section class="light" aria-labelledby="find">
+ <div class="kicker">01 · Directory</div><h2 id="find">Find a place</h2>
+ <p id="rankNote"></p>
+ <div class="row filters"><label>Explore<select id="kind"><option value="area">Area codes</option><option value="city">Selected cities</option><option value="zone">FidoNet zones</option></select></label><label>Find<input type="search" id="search" placeholder="Try 604" autocomplete="off"></label>
+ <label>Sort by<select id="order"><option value="start">First count</option><option value="end">Last count</option><option value="fall">Biggest fall</option><option value="rise">Biggest rise</option></select></label></div>
+ <div class="listing headings"><span>Series</span><span id="startLabel"></span><span id="endLabel"></span><span>Add to</span></div>
+ <div id="list"></div>
+ <div class="row pager"><button id="prev">← Back</button><span id="total" role="status"></span><button id="next">Next →</button></div>
+</section>
+<section class="light" id="handoff" aria-labelledby="numbers">
+ <div class="kicker">02 · Worldwide</div><h2 id="numbers">From phones to packets</h2>
+ <p>The IBN flag advertised BinkP, a way to exchange mail over the Internet. Some systems also listed a phone number.</p>
+ <label for="networkYear">Inspect a directory</label>
+ <select id="networkYear"></select>
+ <div id="rings">
+ <svg viewBox="0 0 200 200" id="ring" aria-hidden="true"></svg>
+ <div><strong id="nodeTotal"></strong>listings</div>
+ </div>
+ <div id="counts" aria-live="polite"></div>
+ <p id="crossover"></p>
+ <button id="compareChannels">Compare both trends ↑</button>
+</section>
+</div>
+<details id="table"><summary>All dates and counts for the two chart lines</summary><table><thead><tr><th>Date</th><th id="colA"></th><th id="colB"></th></tr></thead><tbody id="rows"></tbody></table></details>
+<section class="method">
+ <h2>Reading the archive</h2>
+ <p id="coverage"></p>
+ <p><b>Ordinary rows.</b> The keyword field is empty. Administrative rows, hubs and entries marked private, on hold or down are excluded. Listings change when systems move, renumber or change status. They do not measure callers or confirm that a system could be reached.</p>
+ <p><b>Places.</b> Area codes come from phone fields in 1-AAA-XXX-XXXX format. No historical assignment check is implied. A city matches a reviewed name with a province or state in the location field, independently of its phone field. A name alone or an unrecognized abbreviation can be missed. Zone numbers follow the file headers. A dash means the zone was absent.</p>
+ <p><b>Connection clues.</b> The phone count accepts three or more groups of digits separated by hyphens. Placeholders can match. Other formats can be missed. The IBN flag is one Internet protocol indicator. “Neither” includes other ways to connect. Rate fields are advertised directory values and can be placeholders. Never use them to infer actual throughput.</p>
+ <p><b>Sources.</b> <a href="https://nodelist.fidonet.cc/nodelists">FidoNet lists at NodelistDB</a> · <a href="https://www.rfc-editor.org/rfc/rfc2194.html#section-9.2.1">Field layout</a> · <a href="https://ved.bz/_fido/fts-5001.html">BinkP flag</a> · <a href="https://cnac.ca/npa_codes/NPA_History.pdf">Canadian area code changes</a> · <a href="./data/nodes.json" download>Aggregate JSON ↓</a></p>
+ <p>The <a href="https://nodelist.fidonet.cc/nodelists/fidonet/1984">1984</a> and <a href="https://nodelist.fidonet.cc/nodelists/fidonet/1985">1985</a> files have different layouts. They are outside the chart. External archives may contain historical contact details. This tool publishes aggregate counts only. Your searches and selections run in the browser. Comparison links include public series IDs and years.</p>
+</section>
+<div class="other-tools"><strong>Keep exploring</strong><a href="https://coolcode.ca/usenetatlas/">Find Usenet groups ↗</a><a href="https://coolcode.ca/sharewareshelf/">Time a dial-up download ↗</a><a href="https://coolcode.ca/firstonline/">Compare Canadian Internet use ↗</a></div>
+<!-- common-use-links -->
+</main>
+<footer><a href="https://coolcode.ca/">CoolCode</a>{{ISSUE_LINK}}</footer>
 </body>
 </html>

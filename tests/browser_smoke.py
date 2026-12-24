@@ -1,93 +1,94 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Exercise real controls at a project subpath, offline except for a local server."""
+import csv
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
 from pathlib import Path
-import shutil
 import tempfile
-import sys
 import threading
-from playwright.sync_api import sync_playwright
+import shutil
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from build import build
+from playwright.sync_api import sync_playwright,expect
 
+ROOT=Path(__file__).resolve().parents[1]
 
-class QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self,*args):
         pass
 
 
+def visit(browser,url,width):
+    page=browser.new_page(viewport={'width':width,'height':930},accept_downloads=True)
+    page.set_default_timeout(15000)
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    def fits():
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
+    page.goto(url)
+    expect(page.locator('#aNumbers')).to_have_text('524 → 49')
+    expect(page.locator('#bNumbers')).to_have_text('31 → 6')
+    expect(page.locator('#chart path')).to_have_count(2)
+    fits()
+    page.screenshot(path=ROOT/'browser-checks'/f'home-{width}.png')
+    page.get_by_role('button',name='BC split',exact=True).click()
+    expect(page.locator('#bNumbers')).to_have_text('0 → 102')
+    page.locator('#scale').check()
+    expect(page.locator('#unit')).to_contain_text('peak')
+    page.locator('#earlier').click()
+    expect(page.locator('#bVal')).to_contain_text('122')
+    page.click('#asEnd')
+    expect(page.locator('#bNumbers')).to_have_text('0 → 122')
+    fits()
+    page.select_option('#kind','city')
+    page.fill('#search','Langley')
+    page.get_by_role('button',name='Use Langley, BC as A').click()
+    expect(page.locator('#aNumbers')).to_contain_text('6 →')
+    page.fill('#search','not-a-city-0099')
+    expect(page.locator('#total')).to_have_text('No matches')
+    page.select_option('#kind','zone')
+    page.get_by_role('button',name='Global peak',exact=True).click()
+    expect(page.locator('#bNumbers')).to_contain_text('— →')
+    expect(page.locator('#aNumbers')).to_have_text('938 → 35,121')
+    fits()
+    page.get_by_role('button',name='Compare both trends').click()
+    expect(page.locator('#aNumbers')).to_contain_text('15,060')
+    expect(page.locator('#crossover')).to_contain_text('2016')
+    page.select_option('#networkYear',label='Dec 29, 1995')
+    expect(page.locator('#nodeTotal')).to_have_text('35,121')
+    page.goto(url+'#a=cityhalifaxns&b=area902&from=1995&to=1999&scale=peak')
+    expect(page.locator('#aNumbers')).to_have_text('5 → 0')
+    expect(page.locator('#scale')).to_be_checked()
+    with page.expect_download() as download:
+        page.click('#csv')
+    with download.value.path().open() as f:
+        rows=list(csv.reader(f))
+    assert rows[0][1]=='Halifax, NS'
+    assert next(r for r in rows if r[0]=='1995-12-29')[1:3]==['5','31']
+    assert len(rows)==1+len(json.loads((ROOT/'dist/data/nodes.json').read_text())['dates'])
+    page.locator('#table summary').click()
+    fits()
+    assert not errors,errors
+    page.close()
+    print('Passed at',width,flush=True)
+
+
 def main():
-    screenshots = ROOT / "browser-checks"
-    screenshots.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as temporary:
-        shutil.copytree(ROOT / "dist", Path(temporary) / "example-tool")
-        example = Path(temporary) / "preset-fixture"
-        example.mkdir()
-        shutil.copytree(ROOT / "web", example / "web")
-        shutil.copytree(ROOT / "examples/common-pages", example / "common-pages")
-        for name in ("tool.json", "README.md"):
-            shutil.copyfile(ROOT / name, example / name)
-        build(example)
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temporary))
-        threading.Thread(target=server.serve_forever, daemon=True).start()
+    (ROOT/'browser-checks').mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as work:
+        shutil.copytree(ROOT/'dist',Path(work)/'bbsatlas')
+        server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=work))
+        threading.Thread(target=server.serve_forever,daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
-                page = browser.new_page(viewport={"width": 1280, "height": 1000})
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").input_value() == "Halifax\nLangley\nHalifax\nVancouver"
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert "1 duplicate removed" in page.locator("#status").inner_text()
-                page.locator("#input").fill('<img src=x onerror="alert(1)">\n<img src=x onerror="alert(1)">')
-                assert page.locator("#output").input_value() == '<img src=x onerror="alert(1)">'
-                assert page.locator("img").count() == 0
-                page.locator("#clear").click()
-                assert page.locator("#output").input_value() == ""
-                assert "Paste one item per line" in page.locator("#status").inner_text()
-                page.locator("#sample").click()
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").bounding_box()["y"] < 844
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
-                page.goto(f"http://127.0.0.1:{server.server_port}/preset-fixture/dist/remove-duplicate-cities/")
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.locator("#input").fill("Surrey\nSurrey\nOttawa")
-                assert page.locator("#output").input_value() == "Surrey\nOttawa"
-                page.get_by_role("button", name="Restore example").click()
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                for mode in ("light", "dark"):
-                    page.emulate_media(color_scheme=mode)
-                    for theme in ("forest", "clay", "orchid", "lagoon", "cobalt"):
-                        ratios = page.evaluate("""theme => {
-                          document.documentElement.dataset.theme = theme;
-                          function luminance(rgb) {
-                            const values = rgb.match(/[0-9]+/g).slice(0,3).map(n => n/255)
-                              .map(c => c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4);
-                            return .2126*values[0]+.7152*values[1]+.0722*values[2];
-                          }
-                          return [['body','body'],['#status','section'],['#input','#input'],['#sample','#sample']]
-                            .map(([fg,bg]) => {
-                              const a=luminance(getComputedStyle(document.querySelector(fg)).color);
-                              const b=luminance(getComputedStyle(document.querySelector(bg)).backgroundColor);
-                              return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
-                            });
-                        }""", theme)
-                        assert min(ratios) >= 4.5, (theme, mode, ratios)
-                assert not errors, errors
+                browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
+                for width in (1280,740,390,320):
+                    visit(browser,'http://127.0.0.1:%d/bbsatlas/'%server.server_port,width)
                 browser.close()
-            print("Browser checks passed: project subpath, sample, clear, safe text and mobile layout")
         finally:
             server.shutdown()
+            server.server_close()
 
 
-if __name__ == "__main__":
+if __name__=='__main__':
     main()
