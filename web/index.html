@@ -64,6 +64,41 @@
  <div><h2 id="contextHeading">About these listings</h2><p id="context"></p><p id="peak"></p></div>
  <div><p id="limits">A listing is an ordinary row in a directory. One BBS could have several, and some listings were mail systems. A zero means no matching rows.</p><div class="pair"><a id="firstSource"></a><a id="lastSource"></a></div></div>
 </div>
+<section id="board" aria-labelledby="boardTitle" tabindex="-1">
+ <div class="boardTop">
+  <div class="row">
+   <div><div class="kicker">+1 · FidoNet directory</div><h2 id="boardTitle">Which area codes led?</h2></div>
+   <div class="pair"><button id="boardBack" aria-label="Previous ranking year"></button>
+    <select id="boardYear" aria-label="Ranking date"></select>
+    <button id="boardNext" aria-label="Next ranking year"></button></div>
+  </div>
+  <div id="boardPresets" class="pair" role="group" aria-label="Years to try"></div>
+  <p id="boardLead"></p>
+ </div>
+ <div class="boardGrid">
+  <div class="standings">
+   <div class="row"><h3 id="boardListTitle">Area codes</h3><button id="boardMore" aria-controls="boardList" aria-expanded="false">Show all</button></div>
+   <div class="boardLabels" aria-hidden="true"><span>Rank</span><span>Code</span><span>Ordinary listings</span></div>
+   <div id="boardList" aria-labelledby="boardListTitle" role="group"></div>
+   <p id="boardKey"><b>CA</b> marks a Canadian code. Equal counts share a rank. Select a row to follow that code.</p>
+  </div>
+  <div class="follow">
+   <div class="row"><label for="followCode">Follow a prefix</label><select id="followCode"></select></div>
+   <div class="readRank" role="status">
+    <div id="rankTitle"></div><strong id="rankResult"></strong>
+    <p id="rankCompare"></p>
+   </div>
+   <div class="row runLabel"><span>Listings by year</span><span id="yearSpan"></span></div>
+   <div id="run" aria-hidden="true"></div>
+   <input id="boardCursor" type="range" min="0" aria-label="Change the ranking year">
+   <div class="row runActions"><button id="goPeak"></button><button id="goBest"></button></div>
+   <button id="compareArea"></button>
+   <p id="boardCaption"></p>
+  </div>
+ </div>
+ <div class="row boardFooter"><div class="pair"><a id="boardSource"></a><a id="boardFile"></a></div>
+ <div class="pair"><a id="boardShare">Link to this ranking</a><button id="boardCSV">Save ranking CSV ↓</button></div></div>
+</section>
 <div class="columns">
 <section class="light" aria-labelledby="find">
  <div class="kicker">01 · Directory</div><h2 id="find">Find a place</h2>
@@ -94,6 +129,7 @@
  <p id="coverage"></p>
  <p><b>Ordinary rows.</b> The keyword field is empty. Administrative rows, hubs and entries marked private, on hold or down are excluded. Listings change when systems move, renumber or change status. They do not measure callers or confirm that a system could be reached.</p>
  <p><b>Places.</b> Area codes come from phone fields in 1-AAA-XXX-XXXX format. No historical assignment check is implied. A city matches a reviewed name with a province or state in the location field, independently of its phone field. A name alone or an unrecognized abbreviation can be missed. Zone numbers follow the file headers. A dash means the zone was absent.</p>
+ <p><b>Area code rankings.</b> Each ranking counts ordinary rows with a +1 phone field in the format above. It omits prefixes with zero matches. A code’s rank is one plus the number of codes with a higher count. Ties appear in code order. The best rank and peak buttons jump to the first matching year. The CA markers use a reviewed list of Canadian codes from <a href="https://cnac.ca/npa_codes/NPA_History.pdf">Canadian area code history</a>. A phone prefix cannot establish where a system was located. Unmarked prefixes include toll-free codes and possible placeholders.</p>
  <p><b>Connection clues.</b> The phone count accepts three or more groups of digits separated by hyphens. Placeholders can match. Other formats can be missed. The IBN flag is one Internet protocol indicator. “Neither” includes other ways to connect. Rate fields are advertised directory values and can be placeholders. Never use them to infer actual throughput.</p>
  <p><b>Sources.</b> <a href="https://nodelist.fidonet.cc/nodelists">FidoNet lists at NodelistDB</a> · <a href="https://www.rfc-editor.org/rfc/rfc2194.html#section-9.2.1">Field layout</a> · <a href="https://ved.bz/_fido/fts-5001.html">BinkP flag</a> · <a href="https://cnac.ca/npa_codes/NPA_History.pdf">Canadian area code changes</a> · <a href="./data/nodes.json" download>Aggregate JSON ↓</a></p>
  <p>The <a href="https://nodelist.fidonet.cc/nodelists/fidonet/1984">1984</a> and <a href="https://nodelist.fidonet.cc/nodelists/fidonet/1985">1985</a> files have different layouts. They are outside the chart. External archives may contain historical contact details. This tool publishes aggregate counts only. Your searches and selections run in the browser. Comparison links include public series IDs and years.</p>

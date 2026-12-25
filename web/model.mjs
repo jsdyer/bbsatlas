@@ -54,3 +54,45 @@ export function csv(data,a,b) {
   [d,a.values[i]??'',b.values[i]??'',data.source+data.records[i]])]
   .map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n'
 }
+
+// One annual ranking for every snapshot. Count a code only when at least
+// one ordinary row matches it. A tie occupies as many places as it has rows.
+export function areaBoards(data,canada){
+ const selected=new Set(canada)
+ const areas=data.series.filter(s=>s.group==='area').map(s=>({code:s.id.slice(4),values:s.values}))
+ return data.dates.map((date,i)=>{
+  const rows=areas.filter(s=>s.values[i]>0)
+   .map(s=>({code:s.code,count:s.values[i],ca:selected.has(s.code)}))
+   .sort((a,b)=>b.count-a.count||a.code.localeCompare(b.code))
+  const byCode=new Map()
+  let rank=0
+  for(const [n,r] of rows.entries()){
+   if(r.count!==rows[n-1]?.count)rank=n+1
+   r.rank=rank
+   r.tied=r.count===rows[n-1]?.count||r.count===rows[n+1]?.count
+   byCode.set(r.code,r)
+  }
+  // A tie with any unmarked prefix ends the run for the whole tied group.
+  const threshold=rows.find(r=>!r.ca)?.count||0
+  const leading=rows.filter(r=>r.count>threshold)
+  const sum=group=>group.reduce((n,r)=>n+r.count,0)
+  return {date,rows,byCode,total:sum(rows),canadian:sum(rows.filter(r=>r.ca)),
+   leading:leading.length,leadingCount:sum(leading)}
+ })
+}
+
+export function boardState(hash,boards,settings){
+ const params=new URLSearchParams(hash.replace(/^#/,''))
+ const [,year,defaultCode]=settings.presets[0]
+ const chosen=boards.findIndex(r=>r.date.slice(0,4)===params.get('board'))
+ const index=chosen<0?Math.max(0,boards.findIndex(r=>+r.date.slice(0,4)===year)):chosen
+ const known=code=>boards.some(b=>b.byCode.has(code))
+ const code=known(params.get('code'))?params.get('code'):known(defaultCode)?defaultCode:boards.find(b=>b.rows.length)?.rows[0].code
+ return {index,code}
+}
+
+export function boardCSV(data,board,index){
+ const snapshot=data.source+data.records[index]
+ return ['directory_date,rank,area_code,ordinary_listings,canadian_code,all_prefix_listings,source',
+  ...board.rows.map(r=>[board.date,r.rank,r.code,r.count,r.ca?'yes':'',board.total,snapshot].join(','))].join('\r\n')+'\r\n'
+}

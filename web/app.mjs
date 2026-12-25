@@ -1,3 +1,4 @@
+import {makeBoard} from './board.mjs'
 import {byId,readState,stateURL,movement,peak,scaleValues,ranking,channels,csv} from './model.mjs'
 
 const $=id=>document.getElementById(id),fmt=n=>n==null?'—':n.toLocaleString('en-CA')
@@ -127,7 +128,7 @@ function start(data,settings){
   $('scale').checked=relative
   $('unit').textContent=relative?'Share of each line’s peak':'Ordinary listings per directory'
   const preset=settings.presets.find(p=>p[1]===a.id&&p[2]===b.id&&p[3]===years[from]&&p[4]===years[to])
-  Array.from($('presets').children).forEach((button,i)=>button.setAttribute('aria-pressed',String(settings.presets[i]===preset)))
+  Array.from($('presets').querySelectorAll('button')).forEach((button,i)=>button.setAttribute('aria-pressed',String(settings.presets[i]===preset)))
   $('contextHeading').textContent=preset?preset[0]:'Reading these lines'
   $('context').textContent=preset?preset[5]:(a.id===b.id?'The same series is selected twice. Pick another series to compare.':a.group==='area'||b.group==='area'?'Phone prefixes can split or overlap. A drop in an area code can reflect a numbering change.':'The shaded years show your comparison. A line can rise or fall in the intervening years even if the endpoints match.')
   $('peak').textContent=[...new Set(current())].map(r=>{
@@ -213,7 +214,19 @@ function start(data,settings){
   const p=settings.presets.find(p=>p[1]==='numeric'&&p[2]==='binkp')
   choose(p||['','numeric','binkp',years[0],years[N]]);jump()
  }
- function init(){state=readState(location.hash,data,settings);cursor=state.to;render()}
+ const setupBoard=makeBoard(data,settings.board,{date,source,compare(a,b,i){
+  choose(['',a,b,years[Math.max(0,i-1)],years[Math.max(1,i)]])
+  jump()
+ }})
+ function init(){
+  const query=new URLSearchParams(location.hash.slice(1))
+  if(!state||!query.has('board')){
+   state=readState(location.hash,data,settings)
+   cursor=state.to;render()
+  }
+  setupBoard(location.hash)
+  if(query.has('a')&&query.has('b')&&!query.has('board'))jump()
+ }
  window.addEventListener('hashchange',init);init()
  new ResizeObserver(draw).observe(chart)
 }

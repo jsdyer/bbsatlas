@@ -1,7 +1,7 @@
 {
   "id": "bbsatlas",
   "title": "BBS Atlas",
-  "description": "Compare FidoNet bulletin board listings by year, city and area code. Trace the shift from phone numbers to Internet mail exchange.",
+  "description": "Rank dial-up area codes in historical FidoNet directories, compare cities and trace the shift from phone numbers to Internet mail exchange.",
   "category": "media",
   "tags": [
     "BBS",
@@ -20,6 +20,6 @@
   "access": "browser",
   "data_info": {
     "mode": "reference",
-    "detail": "Annual FidoNet directories archived by NodelistDB. Counts cover ordinary listings, with separate views of telephone prefixes and Internet flags."
+    "detail": "Annual FidoNet directories archived by NodelistDB. Prefix rankings count ordinary listings with matching +1 phone fields. Canadian codes follow the Canadian Numbering Administrator’s history."
   }
 }

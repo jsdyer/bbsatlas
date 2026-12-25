@@ -41,5 +41,59 @@
       "The IBN flag advertises BinkP over the Internet. A listing can have both a phone number and the flag. Watch when one count first overtakes the other."
     ]
   ],
-  "pageSize": 10
+  "pageSize": 10,
+  "board": {
+    "presets": [
+      [
+        "1997 · Canada’s six",
+        1997,
+        "613",
+        "On Boxing Day, 613 took first place even as its count fell from 222 to 141."
+      ],
+      [
+        "1995 · BC before the split",
+        1995,
+        "604",
+        "Before the BC split, 604 led by 123 listings. Follow it into 1996 to see the gap narrow to ten."
+      ],
+      [
+        "1999 · One apart",
+        1999,
+        "604",
+        "The three leading prefixes finished one listing apart. Compare their counts with 1997 to see how much smaller the directory had become."
+      ],
+      [
+        "2006 · Saskatchewan",
+        2006,
+        "306",
+        "Saskatchewan’s 306 overtook 604 by one listing. Look at the size of the sample before comparing this lead with the 1990s."
+      ]
+    ],
+    "rows": 8,
+    "canada": [
+      "204",
+      "250",
+      "289",
+      "306",
+      "403",
+      "416",
+      "418",
+      "450",
+      "506",
+      "514",
+      "519",
+      "587",
+      "604",
+      "613",
+      "647",
+      "705",
+      "709",
+      "780",
+      "807",
+      "819",
+      "867",
+      "902",
+      "905"
+    ]
+  }
 }
